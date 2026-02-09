@@ -1,5 +1,66 @@
 /* Dark Teal & Tan Luxury Theme - Elyse Layout */
 
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading Screen */
+.elyse-loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 17, 17, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOutLoading 0.8s ease-out 2.5s forwards;
+}
+
+.elyse-loading-content {
+  text-align: center;
+}
+
+.elyse-loading-text {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(86px, 12vw, 220px);
+  letter-spacing: 0.02em;
+  font-weight: 300;
+  color: rgba(255,255,255,0.92);
+  line-height: 1;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: loadingTextReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loadingTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutLoading {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* Reset / base */
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
@@ -47,6 +108,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
+  z-index: 100;
+  overflow: visible;
 }
 
 .elyse-brand {
@@ -88,6 +152,8 @@ body {
   padding: 0;
   width: 24px;
   height: 24px;
+  position: relative;
+  z-index: 10000;
 }
 
 .elyse-hamburger-line {
@@ -122,8 +188,9 @@ body {
   background: rgba(13,17,17,0.98);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255,255,255,0.06);
-  padding: 20px;
+  padding: 20px 20px 20px 60px;
   gap: 12px;
+  z-index: 9999;
 }
 
 .elyse-nav-mobile.open {
@@ -187,9 +254,10 @@ body {
 /* Typography */
 .elyse-body {
   color: rgba(255,255,255,0.65);
-  line-height: 1.65;
+  line-height: 1.72;
   font-size: 13px;
   max-width: 420px;
+  margin-bottom: 4px;
 }
 
 .elyse-mini {
@@ -257,7 +325,9 @@ body {
   position: relative;
   min-height: calc(100vh - 72px);
   display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
+  gap: 40px;
 }
 
 .elyse-hero-word {
@@ -265,16 +335,17 @@ body {
   font-size: clamp(86px, 12vw, 220px);
   letter-spacing: 0.02em;
   color: rgba(255,255,255,0.92);
-  line-height: 0.9;
+  line-height: 1;
   user-select: none;
+  padding-right: 20px;
 }
 
 .elyse-hero-copy {
-  position: absolute;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-45%);
+  position: relative;
   max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .elyse-kicker {
@@ -309,14 +380,15 @@ body {
 .elyse-about-grid {
   display: grid;
   grid-template-columns: clamp(250px, 25%, 400px) 1fr 1fr;
-  gap: clamp(20px, 5vw, 46px);
+  gap: clamp(30px, 6vw, 56px);
   align-items: start;
+  row-gap: clamp(30px, 6vw, 56px);
 }
 
 .elyse-stack {
   font-family: "Playfair Display", Georgia, serif;
   font-size: 56px;
-  line-height: 1.02;
+  line-height: 1.15;
   letter-spacing: 0.02em;
   margin: 0;
   color: rgba(255,255,255,0.86);
@@ -343,8 +415,8 @@ body {
 .elyse-about-right {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-top: 46px;
+  gap: 18px;
+  padding-top: 58px;
 }
 
 /* STATS */
@@ -353,39 +425,93 @@ body {
 }
 
 .elyse-stats-stage {
-  position: relative;
-  height: 420px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(5, auto);
+  gap: 40px;
+  padding: 60px;
   border-radius: 22px;
   background: radial-gradient(900px 500px at 30% 40%, rgba(255,255,255,0.05), rgba(255,255,255,0.0));
   border: 1px solid rgba(255,255,255,0.06);
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .elyse-stat {
-  position: absolute;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .elyse-stat-big {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 92px;
+  font-size: 64px;
   letter-spacing: -0.02em;
   color: rgba(255,255,255,0.86);
   line-height: 1;
+  margin: 0;
+  flex-shrink: 0;
 }
 
 .elyse-stat-sub {
   display: flex;
   align-items: baseline;
   gap: 10px;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  width: auto;
+  justify-content: flex-start;
+}
+
+.elyse-stat-sub .elyse-italic {
+  white-space: nowrap;
+}
+
+.elyse-stat-sub .elyse-mini {
+  flex: 0 1 100%;
+  width: 100%;
 }
 
 .elyse-stat .elyse-mini {
-  max-width: 200px;
+  max-width: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
-.elyse-stat.s1 { left: 48px; top: 190px; }
-.elyse-stat.s2 { left: 50%; top: 90px; transform: translateX(-20%); }
-.elyse-stat.s3 { right: 84px; top: 94px; }
-.elyse-stat.s4 { left: 50%; bottom: 44px; transform: translateX(-12%); }
+.elyse-stat.s1,
+.elyse-stat.s2,
+.elyse-stat.s3,
+.elyse-stat.s4 {
+  position: relative;
+  left: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+}
+
+.elyse-stat.s1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.elyse-stat.s2 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.elyse-stat.s3 {
+  grid-column: 2;
+  grid-row: 4;
+}
+
+.elyse-stat.s4 {
+  grid-column: 1;
+  grid-row: 5;
+}
 
 /* PROJECTS */
 .elyse-projects-top {
@@ -437,10 +563,16 @@ body {
   border-radius: 18px;
   overflow: hidden;
   height: 420px;
+  transition: transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .elyse-panel.main {
   height: 460px;
+  transform: scale(1);
+}
+
+.elyse-panel:not(.main) {
+  transform: scale(0.92);
 }
 
 .elyse-panel img {
@@ -449,12 +581,13 @@ body {
   object-fit: cover;
   display: block;
   filter: contrast(1.05) saturate(0.95);
-  transition: opacity 600ms ease-in-out, transform 600ms ease-in-out;
-  animation: imageSwitch 600ms ease-in-out forwards;
+  transition: opacity 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: imageSwitch 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 @keyframes imageSwitch {
-  0% { opacity: 0.4; transform: scale(1.02); }
+  0% { opacity: 0.3; transform: scale(1.08); }
+  50% { opacity: 0.6; transform: scale(1.02); }
   100% { opacity: 1; transform: scale(1); }
 }
 
@@ -472,6 +605,7 @@ body {
   text-align: center;
   padding: 0 24px;
   mix-blend-mode: screen;
+  transition: opacity 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .elyse-projects-footer {
@@ -483,11 +617,18 @@ body {
 }
 
 /* BELIEFS */
+.elyse-beliefs-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
 .elyse-beliefs-grid {
   position: relative;
   display: grid;
   grid-template-columns: 1.2fr 0.9fr;
-  gap: 26px;
+  gap: 40px;
   align-items: stretch;
   border-radius: 22px;
   overflow: hidden;
@@ -503,11 +644,11 @@ body {
 
 .elyse-beliefs-copy {
   background: rgba(13,17,17,0.65);
-  padding: 36px 34px;
+  padding: 60px 50px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  justify-content: center;
+  gap: 24px;
+  justify-content: flex-end;
 }
 
 .elyse-beliefs-title {
@@ -523,6 +664,7 @@ body {
   text-transform: uppercase;
   color: rgba(255,255,255,0.86);
   pointer-events: none;
+  line-height: 1.3;
 }
 
 /* VALUES (glass cards) */
@@ -635,6 +777,45 @@ body {
 /* CONTACT */
 .elyse-contact {
   background: #0b0f0f;
+}
+
+.elyse-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.elyse-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.elyse-info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+}
+
+.elyse-info-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: rgba(255,255,255,0.92);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.elyse-info-block .elyse-body {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.75);
+  margin: 0;
 }
 
 .elyse-form {
@@ -767,6 +948,8 @@ body {
 
   .elyse-hero-inner {
     min-height: 65vh;
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .elyse-hero-word {
@@ -798,19 +981,23 @@ body {
   }
 
   .elyse-stats-stage {
-    height: auto;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    padding: 24px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 32px;
+    padding: 32px;
   }
 
   .elyse-stat {
     position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .elyse-stat-big {
-    font-size: 56px;
+    font-size: 30px;
   }
 
   .elyse-stat-sub {
@@ -827,15 +1014,23 @@ body {
     font-size: 44px;
   }
 
-  .elyse-beliefs-image {
-    display: none;
+  .elyse-beliefs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .elyse-beliefs-image img {
+    height: 320px;
   }
 
   .elyse-beliefs-title {
-    position: static;
-    transform: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     padding: 18px 22px;
-    font-size: 38px;
+    font-size: 32px;
+    width: min(90%, 400px);
+    text-align: center;
   }
 
   .elyse-values-grid {
@@ -881,6 +1076,11 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .elyse-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
   .elyse-pill {
     padding: 12px 20px;
     font-size: 12px;
@@ -918,6 +1118,11 @@ body {
     width: 36px;
     height: 36px;
     font-size: 12px;
+  }
+
+  .elyse-contact .elyse-container {
+    padding: 0;
+    max-width: 100%;
   }
 }
 
@@ -1042,17 +1247,36 @@ body {
 
   .elyse-stats-stage {
     grid-template-columns: 1fr;
-    padding: 16px;
-    gap: 16px;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .elyse-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+
+  .elyse-stat.s1,
+  .elyse-stat.s2,
+  .elyse-stat.s3,
+  .elyse-stat.s4 {
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
   }
 
   .elyse-stat-big {
-    font-size: 52px;
+    font-size: 48px;
   }
 
   .elyse-stat-sub {
     font-size: 12px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
 
   .elyse-pager {
@@ -1276,17 +1500,70 @@ body {
 
   .elyse-stats-stage {
     grid-template-columns: 1fr;
-    padding: 12px;
-    gap: 12px;
+    grid-template-rows: auto;
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .elyse-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .elyse-stat.s1,
+  .elyse-stat.s2,
+  .elyse-stat.s3,
+  .elyse-stat.s4 {
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    position: static !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
   }
 
   .elyse-stat-big {
-    font-size: 42px;
+    font-size: 28px;
+    line-height: 1;
+    margin: 0;
+    flex-shrink: 0;
   }
 
   .elyse-stat-sub {
-    font-size: 11px;
-    margin-top: 4px;
+    font-size: 10px;
+    margin: 0;
+    display: none;
+  }
+
+  .elyse-stat .elyse-mini {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .elyse-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .elyse-info-block {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .elyse-info-title {
+    font-size: 16px;
+  }
+
+  .elyse-info-block .elyse-body {
+    font-size: 12px;
   }
 
   .elyse-projects-top {

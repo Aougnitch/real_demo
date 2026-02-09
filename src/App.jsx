@@ -4,8 +4,8 @@ const propertyData = [
   {
     title: "Lumière Duplex Residences",
     desc: "Two-story luxury apartments with sunlit living spaces, private terraces, and curated amenities.",
-    imgLeft: "photo-1505691723518-34d2f9dd2f4a",
-    imgMain: "photo-1560184897-6f1a47b6a3f8",
+    imgLeft: "photo-1556909114-f6e7ad7d3136",
+    imgMain: "photo-1522708323590-d24dbb6b0267",
     imgRight: "photo-1512917774080-9991f1c4c750",
   },
   {
@@ -27,6 +27,16 @@ const propertyData = [
 function App() {
   const [projectIndex, setProjectIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Loading animation - fade out after 3 seconds
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     // Reveal animations (your existing pattern)
@@ -79,6 +89,79 @@ function App() {
   }, []);
 
   useEffect(() => {
+    // Stat count-up animation
+    const statsSection = document.getElementById("stats");
+    if (!statsSection) return;
+
+    let hasAnimated = false;
+
+    const observerStats = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated) {
+          hasAnimated = true;
+          animateStatNumbers();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observerStats.observe(statsSection);
+
+    const animateStatNumbers = () => {
+      const statElements = document.querySelectorAll(".elyse-stat-big");
+
+      statElements.forEach((el) => {
+        const text = el.textContent;
+        let finalValue, suffix;
+
+        // Parse different stat formats
+        if (text.includes("k")) {
+          finalValue = 150;
+          suffix = "k";
+        } else if (text.includes("%")) {
+          finalValue = 60;
+          suffix = "%";
+        } else if (text === "30") {
+          finalValue = 30;
+          suffix = "";
+        } else if (text === "24/7") {
+          // Special case for 24/7 - don't animate
+          return;
+        }
+
+        let currentValue = 0;
+        const duration = 1000; // 1 second
+        const startTime = Date.now();
+
+        const animate = () => {
+          const elapsed = Date.now() - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+
+          // Easing function for smooth animation
+          const easeOutQuad = 1 - (1 - progress) * (1 - progress);
+          currentValue = Math.floor(finalValue * easeOutQuad);
+
+          if (text.includes("%")) {
+            el.textContent = currentValue + suffix;
+          } else if (text.includes("k")) {
+            el.textContent = currentValue + suffix;
+          } else {
+            el.textContent = currentValue;
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          }
+        };
+
+        animate();
+      });
+    };
+
+    return () => observerStats.disconnect();
+  }, []);
+
+  useEffect(() => {
     // Projects scroll-wheel image cycling
     const projectsSection = document.getElementById("projects");
     if (!projectsSection) return;
@@ -92,7 +175,7 @@ function App() {
       ([entry]) => {
         isProjectsInView = entry.isIntersecting;
       },
-      { threshold: 1.0 }
+      { threshold: 0.5 }
     );
 
     observerProjects.observe(projectsSection);
@@ -106,14 +189,14 @@ function App() {
       const atLastImage = projectIndex === propertyData.length - 1;
       const atFirstImage = projectIndex === 0;
 
-      // Calculate scroll direction
-      const scrollDown = e.deltaY > 0;
-      const scrollUp = e.deltaY < 0;
+      // Calculate scroll direction - now using horizontal (deltaX)
+      const scrollRight = e.deltaX > 0;
+      const scrollLeft = e.deltaX < 0;
 
-      // If at last image and scrolling down, allow normal scroll
-      if (atLastImage && scrollDown) return;
-      // If at first image and scrolling up, allow normal scroll
-      if (atFirstImage && scrollUp) return;
+      // If at last image and scrolling right, allow normal scroll
+      if (atLastImage && scrollRight) return;
+      // If at first image and scrolling left, allow normal scroll
+      if (atFirstImage && scrollLeft) return;
 
       // Otherwise, prevent default and cycle images
       e.preventDefault();
@@ -121,9 +204,9 @@ function App() {
       lastChangeTime = now;
       clearTimeout(wheelTimeout);
 
-      if (scrollDown && projectIndex < propertyData.length - 1) {
+      if (scrollRight && projectIndex < propertyData.length - 1) {
         setProjectIndex((prev) => prev + 1);
-      } else if (scrollUp && projectIndex > 0) {
+      } else if (scrollLeft && projectIndex > 0) {
         setProjectIndex((prev) => prev - 1);
       }
 
@@ -146,10 +229,19 @@ function App() {
 
   return (
     <div className="min-h-screen elyse-shell">
+      {/* Loading Screen */}
+      {isLoading && (
+        <div className="elyse-loading-screen">
+          <div className="elyse-loading-content">
+            <h1 className="elyse-loading-text">Legacy</h1>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <header className="elyse-header">
         <div className="elyse-container elyse-header-inner">
-          <div className="elyse-brand">Elyse</div>
+          <div className="elyse-brand">Legacy</div>
           
           {/* Desktop Navigation */}
           <nav className="elyse-nav elyse-nav-desktop">
@@ -195,13 +287,13 @@ function App() {
         <div className="elyse-hero-scrim" />
 
         <div className="elyse-container elyse-hero-inner">
-          <div className="elyse-hero-word reveal-item">ELYSE</div>
+          <div className="elyse-hero-word reveal-item">LEGACY</div>
 
           <div className="elyse-hero-copy reveal-item" style={{ transitionDelay: "120ms" }}>
             <div className="elyse-kicker">HOLISTIC LUXURY</div>
             <div className="elyse-kicker">IMPERFECT HARMONY</div>
             <p className="elyse-body">
-              Welcome to Elyse Residence, where timeless design, wellness-focused living, and cultural
+              Welcome to Legacy Residence, where timeless design, wellness-focused living, and cultural
               enrichment converge in effortless calm.
             </p>
             <div className="elyse-hero-actions">
@@ -209,8 +301,6 @@ function App() {
               <a className="elyse-link" href="#about">Learn more</a>
             </div>
           </div>
-
-          <div className="elyse-scroll">SCROLL</div>
         </div>
       </section>
 
@@ -231,17 +321,17 @@ function App() {
           <div className="elyse-about-image reveal-item" style={{ transitionDelay: "120ms" }}>
             <img
               alt="interior"
-              src="https://images.unsplash.com/photo-1560184897-6f1a47b6a3f8?q=80&w=1200&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop"
             />
           </div>
 
           <div className="elyse-about-right reveal-item" style={{ transitionDelay: "220ms" }}>
             <p className="elyse-body">
-              Every element of Elyse Residence reflects a commitment to excellence. From serene interiors to
+              Every element of Legacy Residence reflects a commitment to excellence. From serene interiors to
               thoughtfully curated amenities, the experience is designed for quiet elevation.
             </p>
             <p className="elyse-body">
-              Whether you’re seeking a retreat, a cultural hub, or a space that supports growth—Elyse offers it all.
+              Whether you're seeking a retreat, a cultural hub, or a space that supports growth—Legacy offers it all.
             </p>
             <a className="elyse-pill" href="#beliefs">Learn more</a>
           </div>
@@ -252,34 +342,32 @@ function App() {
       <section id="stats" className="elyse-section elyse-stats">
         <div className="elyse-container elyse-stats-stage reveal-item">
           <div className="elyse-stat s1">
-            <div className="elyse-stat-big">150k</div>
+            <h3 className="elyse-stat-big">150k</h3>
             <div className="elyse-stat-sub">
               <span className="elyse-italic">sq. ft.</span>
-              <div className="elyse-mini">of meticulously designed living space.</div>
             </div>
+            <p className="elyse-mini">of meticulously designed living space.</p>
           </div>
 
           <div className="elyse-stat s2">
-            <div className="elyse-stat-big">60</div>
-            <div className="elyse-stat-sub">
-              <span className="elyse-italic">%</span>
-              <div className="elyse-mini">green spaces for tranquility &amp; wellness.</div>
-            </div>
+            <h3 className="elyse-stat-big">60<span className="elyse-italic">%</span></h3>
+            <div className="elyse-stat-sub"></div>
+            <p className="elyse-mini">green spaces for tranquility &amp; wellness.</p>
           </div>
 
           <div className="elyse-stat s3">
-            <div className="elyse-stat-big">30</div>
-            <div className="elyse-stat-sub">
-              <div className="elyse-mini">exclusive residences, tailored for comfort &amp; elegance.</div>
-            </div>
+            <h3 className="elyse-stat-big">30</h3>
+            <div className="elyse-stat-sub"></div>
+            <p className="elyse-mini">exclusive residences, tailored for comfort &amp; elegance.</p>
           </div>
 
           <div className="elyse-stat s4">
-            <div className="elyse-stat-big">24/7</div>
-            <div className="elyse-stat-sub">
-              <div className="elyse-mini">concierge services, meeting every need effortlessly.</div>
-            </div>
+            <h3 className="elyse-stat-big">24/7</h3>
+            <div className="elyse-stat-sub"></div>
+            <p className="elyse-mini">concierge services, meeting every need effortlessly.</p>
           </div>
+
+          
         </div>
       </section>
 
@@ -336,24 +424,29 @@ function App() {
 
       {/* BELIEFS (split image left + right copy + big overlay title) */}
       <section id="beliefs" className="elyse-section elyse-beliefs">
-        <div className="elyse-container elyse-beliefs-grid reveal-item">
-          <div className="elyse-beliefs-image">
-            <img
-              alt="beliefs"
-              src="https://images.unsplash.com/photo-1560184897-6f1a47b6a3f8?q=80&w=1600&auto=format&fit=crop"
-            />
+        <div className="elyse-container">
+          <div className="elyse-beliefs-top">
+            <div className="elyse-section-tag">(OUR BELIEFS)</div>
           </div>
 
-          <div className="elyse-beliefs-copy">
-            <div className="elyse-section-tag right">(OUR BELIEFS)</div>
-            <p className="elyse-body">
-              To inspire and nurture an elevated lifestyle that harmonizes beauty, wellness, and cultural connection—
-              creating a sanctuary that feels like home.
-            </p>
-            <a className="elyse-pill" href="#contact">Book a visit</a>
-          </div>
+          <div className="elyse-beliefs-grid reveal-item">
+            <div className="elyse-beliefs-image">
+              <img
+                alt="beliefs"
+                src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=1600&auto=format&fit=crop"
+              />
+            </div>
 
-          <div className="elyse-beliefs-title">A VISION OF INSPIRED LIVING</div>
+            <div className="elyse-beliefs-copy">
+              <p className="elyse-body">
+                To inspire and nurture an elevated lifestyle that harmonizes beauty, wellness, and cultural connection—
+                creating a sanctuary that feels like home.
+              </p>
+              <a className="elyse-pill" href="#contact">Book a visit</a>
+            </div>
+
+            <div className="elyse-beliefs-title">A VISION OF INSPIRED LIVING</div>
+          </div>
         </div>
       </section>
 
@@ -363,7 +456,7 @@ function App() {
           className="elyse-values-bg"
           style={{
             backgroundImage:
-              "url(https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=2200&auto=format&fit=crop)",
+              "url(https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2200&auto=format&fit=crop)",
           }}
         />
         <div className="elyse-values-scrim" />
@@ -378,19 +471,6 @@ function App() {
             <div className="elyse-glass">
               <div className="elyse-card-title">DISCRETION &amp;<br />EXCLUSIVITY</div>
               <div className="elyse-mini">Privacy and personal growth at the forefront.</div>
-            </div>
-
-            <div className="elyse-glass wide">
-              <div className="elyse-values-right">
-                <p className="elyse-body">
-                  At Elyse Residence, we believe home is more than a physical space—it’s a reflection of aspirations,
-                  well-being, and values.
-                </p>
-                <p className="elyse-body">
-                  Our mission is to immerse you in a lifestyle balancing refined aesthetics, architectural excellence,
-                  and a profound sense of community.
-                </p>
-              </div>
             </div>
 
             <div className="elyse-glass">
@@ -434,12 +514,7 @@ function App() {
                 "url(https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?q=80&w=2200&auto=format&fit=crop)",
             }}
           >
-            <div className="elyse-overlap-photo" data-parallax="0.8">
-              <img
-                alt="gym"
-                src="https://images.unsplash.com/photo-1571902943202-507ec2618db8?q=80&w=1200&auto=format&fit=crop"
-              />
-            </div>
+            
           </div>
         </div>
       </section>
@@ -448,19 +523,38 @@ function App() {
       <section id="contact" className="elyse-section elyse-contact">
         <div className="elyse-container">
           <h2 className="elyse-title reveal-item">Contact</h2>
-          <div className="elyse-form reveal-item" style={{ transitionDelay: "120ms" }}>
-            <form className="elyse-form-grid">
-              <input type="text" placeholder="Name" />
-              <input type="email" placeholder="Email" />
-              <textarea placeholder="Message" rows="4" />
-              <button type="submit" className="elyse-pill full">Send message</button>
-            </form>
+          <div className="elyse-contact-grid">
+            <div className="elyse-form reveal-item" style={{ transitionDelay: "120ms" }}>
+              <form className="elyse-form-grid">
+                <input type="text" placeholder="Name" />
+                <input type="email" placeholder="Email" />
+                <textarea placeholder="Message" rows="4" />
+                <button type="submit" className="elyse-pill full">Send message</button>
+              </form>
+            </div>
+
+            <div className="elyse-contact-info reveal-item" style={{ transitionDelay: "220ms" }}>
+              <div className="elyse-info-block">
+                <h3 className="elyse-info-title">Visit Us</h3>
+                <p className="elyse-body">Legacy Realestate<br />123 Luxury Boulevard<br />Metropolitan City, MC 12345</p>
+              </div>
+              
+              <div className="elyse-info-block">
+                <h3 className="elyse-info-title">Get In Touch</h3>
+                <p className="elyse-body">Phone: +1 (555) 123-4567<br />Email: info@legacyrealestate.com<br />Hours: 9 AM - 6 PM</p>
+              </div>
+
+              <div className="elyse-info-block">
+                <h3 className="elyse-info-title">Follow Us</h3>
+                <p className="elyse-body">Instagram<br />Facebook<br />LinkedIn</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <footer className="elyse-footer">
-        <div className="elyse-container">© {new Date().getFullYear()} Elyse. All rights reserved.</div>
+        <div className="elyse-container">© {new Date().getFullYear()} Legacy. All rights reserved.</div>
       </footer>
     </div>
   );
